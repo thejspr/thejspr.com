@@ -1,6 +1,6 @@
 ---
 layout: default
-title: Software entrepreneur
+title: Software engineer
 ---
 
 <div class='index-page'>
@@ -9,9 +9,10 @@ title: Software entrepreneur
   </h1>
 
   <p>
-    I'm Jesper, a software engineer with 14+ years building systems that range from
-    web applications to backend infrastructure and payment platforms. Ruby is my
-    home base, but I move across languages and stacks as the problem demands.
+    I'm Jesper, a software engineer with 14+ years building web applications,
+    backend systems and payment infrastructure. These days I work heavily with
+    AI coding agents, and I spend my time on architecture, reliability and
+    shipping products rather than on any one language.
   </p>
 
   <p>
@@ -36,7 +37,7 @@ title: Software entrepreneur
       Blog posts
     </h2>
 
-    {% for post in site.posts %}
+    {% for post in site.posts limit: 6 %}
       <div class='index-item'>
         <a href="{{post.url}}">{{post.title}}</a>
 
@@ -45,5 +46,9 @@ title: Software entrepreneur
         </span>
       </div>
     {% endfor %}
+
+    <p>
+      <a href="/blog">All {{ site.posts.size }} posts &rarr;</a>
+    </p>
   </div>
 </div>
