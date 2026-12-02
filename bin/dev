@@ -2,6 +2,4 @@
 
 set -e
 
-rm -rf _site/*
-
-bundle exec jekyll serve --watch --livereload
+exec hugo server --buildDrafts --navigateToChanged

@@ -1,0 +1,10 @@
+{{ define "title" }}Posts tagged {{ .Data.Term }}{{ end }}
+{{ define "main" }}
+<h1>Posts tagged "{{ .Data.Term }}"</h1>
+
+<section class='tags'>
+  {{ range .Pages.ByDate.Reverse }}
+    {{ partial "index-item.html" . }}
+  {{ end }}
+</section>
+{{ end }}

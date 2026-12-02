@@ -1,0 +1,11 @@
+{{ define "main" }}
+<div class="index">
+  <h4 class="index-heading">
+    Blog posts
+  </h4>
+
+  {{ range .Pages.ByDate.Reverse }}
+    {{ partial "index-item.html" . }}
+  {{ end }}
+</div>
+{{ end }}

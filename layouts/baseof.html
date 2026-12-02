@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang='en'>
+  <head>
+    <meta http-equiv='Content-Type' content='text/html; charset=utf-8'>
+    <meta http-equiv='X-UA-Compatible' content='IE=edge,chrome=1'>
+
+    {{- /* Posts use their first paragraph, like Jekyll's excerpt; other pages the site description. */}}
+    {{- $description := site.Params.description }}
+    {{- if and .IsPage (eq .Section "blog") }}
+      {{- $description = index (split (strings.TrimSpace .RawContent) "\n\n") 0 | markdownify }}
+    {{- end }}
+    <meta name='description' content='{{ $description | plainify | replaceRE "\n" "" | htmlUnescape | truncate 160 }}'>
+    <meta name='keywords' content='{{ site.Params.keywords }}'>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+
+    <title>{{ block "title" . }}{{ .Title }}{{ end }} - {{ site.Title }}</title>
+
+    <link rel='alternate' type='application/rss+xml' title="Thejspr's blog" href='/feed.xml' />
+    <link rel="icon" type="image/png" href="/img/me_2.png" />
+
+    {{- $css := resources.Get "style.css" | minify | fingerprint }}
+    <link rel='stylesheet' href='{{ $css.RelPermalink }}'>
+  </head>
+  <body>
+    <section class='container'>
+      <nav class="navbar">
+        <a class="navbar-brand" href="/">
+          Thejspr
+        </a>
+      </nav>
+
+      {{ block "main" . }}{{ .Content }}{{ end }}
+    </section>
+
+    <footer>
+      <a href='/'>Home</a>
+      · <a href='/about/'>About</a>
+      · <a href='/feed.xml'>RSS</a>
+      · <a href='/tags/'>Categories</a>
+    </footer>
+  </body>
+</html>
