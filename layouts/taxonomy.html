@@ -1,0 +1,17 @@
+{{ define "main" }}
+<h1>Posts by tag</h1>
+
+{{ range .Data.Terms.Alphabetical }}
+  <h3>
+    <a href='{{ .Page.RelPermalink }}'>
+      {{ .Name | strings.FirstUpper }}
+    </a>
+  </h3>
+
+  <ul>
+    {{ range .Pages.ByDate }}
+      <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+    {{ end }}
+  </ul>
+{{ end }}
+{{ end }}

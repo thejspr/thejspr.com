@@ -1,0 +1,40 @@
+baseURL = "https://thejspr.com/"
+locale = "en"
+title = "Jesper Kjeldgaard"
+
+[params]
+description = "Jesper Kjeldgaard is a software engineer building web applications, backend systems and payment infrastructure, working with AI coding agents."
+keywords = "software engineer, systems engineer, backend engineer, payment systems, AI-assisted development, full stack developer"
+
+# Posts keep their Jekyll URLs: content/blog/2020-01-02-foo.md -> /blog/foo/
+[frontmatter]
+date = [":filename", ":default"]
+
+[permalinks.page]
+blog = "/blog/:slug/"
+
+[taxonomies]
+tag = "tags"
+
+[markup.goldmark.renderer]
+unsafe = true
+
+[markup.highlight]
+noClasses = false
+
+[outputs]
+home = ["html", "rss"]
+page = ["html"]
+section = ["html"]
+taxonomy = ["html"]
+term = ["html"]
+
+[outputFormats.rss]
+baseName = "feed"
+
+[sitemap]
+changeFreq = ""
+priority = -1
+
+[markup.goldmark.extensions]
+linkify = false

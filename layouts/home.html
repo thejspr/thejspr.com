@@ -1,0 +1,45 @@
+{{ define "main" }}
+<div class='index-page'>
+  <h1 class="page-title">
+    Hi 👋
+  </h1>
+
+  <p>
+    I'm Jesper, a software engineer with 14+ years building web applications,
+    backend systems and payment infrastructure. These days I work heavily with
+    AI coding agents, and I spend my time on architecture, reliability and
+    shipping products rather than on any one language.
+  </p>
+
+  <p>
+    Read more about me <a href="/about">here</a>,
+    on <a href="https://www.linkedin.com/in/jesperkjeldgaard">LinkedIn</a>,
+    or on my <a href="https://www.github.com/thejspr">Github profile</a>.
+  </p>
+  <p>
+    I'm also working on several side-projects, including
+    <a href="https://measurehub.co">Measurehub</a>,
+    <a href="https://devjobs.dk/">DevJobsDK</a>,
+    <a href="https://webshop-index.dk">Webshop Index</a> and
+    <a href="https://skatman.dk">Skatman</a>.
+  </p>
+  <p>
+    Get in touch via <a href='mailto:thejspr@gmail.com'>email</a>
+    or <a href="https://www.twitter.com/thejspr">Twitter</a>.
+  </p>
+
+  <div class="posts-index">
+    <h2 class="posts-index-heading">
+      Blog posts
+    </h2>
+
+    {{ range first 6 (where site.RegularPages "Section" "blog").ByDate.Reverse }}
+      {{ partial "index-item.html" . }}
+    {{ end }}
+
+    <p>
+      <a href="/blog">All {{ len (where site.RegularPages "Section" "blog") }} posts &rarr;</a>
+    </p>
+  </div>
+</div>
+{{ end }}
